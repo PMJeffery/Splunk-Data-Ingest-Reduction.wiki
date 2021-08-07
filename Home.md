@@ -6,12 +6,12 @@
 1. Removing data prior to ingestion will raise eyebrows with compliance auditors and has a very high potential to fail compliance audits.
 > * **Document all data removal reasons.**  Include the data source, reason for removal and have official signatures by accountable stakeholders.
 ### Example:
-Title: Remove Google DNS traffic from firewall syslog.
-Data Source(s): Firewall Traffic Syslog
-Remove: dest_port=53, dest_ip=8.8.8.8, dest_ip=8.8.4.4, dest_ip=8.4.4.4 firewall syslog events.
-Reason: These are benign, normal firewall events, high volume, requires large amounts of storage and not required for Security use cases
-Risk(s): None.
-Signatures: <insert Employee names, email addresses and date of signatures>
+* Title: Remove Google DNS traffic from firewall syslog.
+* Data Source(s): Firewall Traffic Syslog
+* Remove: dest_port=53, dest_ip=8.8.8.8, dest_ip=8.8.4.4, dest_ip=8.4.4.4 firewall syslog events.
+* Reason: These are benign, normal firewall events, high volume, requires large amounts of storage and not required for Security use cases
+* Risk(s): None.
+* Signatures: <insert Employee names, email addresses and date of signatures>
 
 ***
 
