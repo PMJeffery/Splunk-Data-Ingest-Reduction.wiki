@@ -18,7 +18,7 @@
 ## "Best" Practices
 * Ingest ALL events into Splunk first, then determine which events can safely be removed after carefully vetting.
 * Splunk UF using the Splunk Add-on for Windows (Splunk_TA_Windows), by default will ingest all historical Application, Security and System Event Logs that currently reside on the Windows Host.  (see https://github.com/PMJeffery/splunk4windows for pre-configured inputs)
-* Splunk UF using the Splunk Add-on for *nix (Splunk_TA_Nix), by default will ingest all historical log files in various folders when enabled that currently reside on the *nix Host.  
+* Splunk UF using the Splunk Add-on for \*nix (Splunk_TA_Nix), by default will ingest all historical log files in various folders when enabled that currently reside on the \*nix Host.  
 * Firewall syslog is a LIVE data stream, so it would be smart to ingest at least 1 week's worth of syslog.
 
 ***
@@ -36,4 +36,12 @@
 
 * **Windows Event Logs** Determine which EventIDs/EventCodes should only be brought into Splunk.  A fantastic resource by the [Joint Sigint Cyber Unit of the Netherlands](https://github.com/JSCU-NL/logging-essentials) has an amazing collection of Windows Event IDs that should be collected.  They also provide GPO configs to enable them.
 
-* 
+Sample SPL (depending upon amount of ingested events, this search can take a few minutes to run):
+
+index=wineventlog daysago=7
+| fields EventCode EventCodeDescription host
+| stats count by EventCode EventCodeDescription
+| sort -count
+
+
+* https://user-images.githubusercontent.com/20860518/128610030-32ea6db1-f3c0-43a7-9abd-93a986bce5ee.png
